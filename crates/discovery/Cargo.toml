@@ -11,6 +11,7 @@ netutils = { path = "../netutils" }
 csv = "1.1"
 serde_json = "1.0"
 clap = { version = "4.3", features = ["derive"] }
+sovereign-telemetry = { path = "../../../sovereign-telemetry" }
 
 [features]
 default = ["enrich"]
