@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Checkout sovereign-telemetry dependency
+        run: "[ -d ../sovereign-telemetry ] || git clone --depth 1 https://github.com/rmediatech/sovereign-telemetry.git ../sovereign-telemetry"
       - name: Install Rust
         uses: dtolnay/rust-toolchain-action@stable
       - name: Run discovery crate tests
