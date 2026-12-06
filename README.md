@@ -65,10 +65,10 @@ cargo run --bin netcheck
 Example output:
 ```text
 === Network Scanner — NetCheck Connectivity Diagnostic ===
-  Local Outbound IP: 192.168.1.160
-  Primary Interface: wlp2s0 (IPv4: 192.168.1.160, MAC: 04:ea:56:9d:4f:cc, State: UP)
-  Detected Local CIDR: 192.168.1.160/24
-  Gateway Check (192.168.1.1): REACHABLE (TCP 80/443)
+  Local Outbound IP: 192.0.2.160
+  Primary Interface: wlp2s0 (IPv4: 192.0.2.160, MAC: 00:11:22:33:44:55, State: UP)
+  Detected Local CIDR: 192.0.2.160/24
+  Gateway Check (192.0.2.1): REACHABLE (TCP 80/443)
   Outbound Egress (1.1.1.1:53): REACHABLE
 ===========================================================
 ```
@@ -82,7 +82,7 @@ Discovers live hosts from the local ARP cache without sending a single probe pac
 cargo run --bin discovery-cli
 
 # Explicit CIDR range with companion JSON files
-cargo run --bin discovery-cli -- 192.168.1.0/24 --out results.csv --json
+cargo run --bin discovery-cli -- 192.0.2.0/24 --out results.csv --json
 ```
 
 ### 3. Active ARP Probes & Port Scanning (Opt-In)
@@ -92,13 +92,13 @@ cargo run --bin discovery-cli -- 192.168.1.0/24 --out results.csv --json
 
 ```bash
 # Fast port scan (~100 common ports) on discovered hosts
-cargo run --bin discovery-cli -- 192.168.1.0/24 --portscan --fast
+cargo run --bin discovery-cli -- 192.0.2.0/24 --portscan --fast
 
 # Specific port list and ranges with custom timeout
-cargo run --bin discovery-cli -- 192.168.1.0/24 --portscan --ports 22,80,443,8000-8080 --timeout 2
+cargo run --bin discovery-cli -- 192.0.2.0/24 --portscan --ports 22,80,443,8000-8080 --timeout 2
 
 # Active ARP probing (requires root/sudo for raw socket or arping)
-sudo -E cargo run --bin discovery-cli -- 192.168.1.0/24 --probe --portscan
+sudo -E cargo run --bin discovery-cli -- 192.0.2.0/24 --probe --portscan
 ```
 
 ### 4. Dynamic IEEE OUI Database Update
@@ -121,7 +121,7 @@ cargo run --bin discovery-cli -- --update-oui --oui-source https://custom-mirror
 Usage: discovery-cli [OPTIONS] [CIDR]
 
 Arguments:
-  [CIDR]  CIDR range to scan (e.g. 192.168.1.0/24). If omitted, automatically detects primary interface CIDR
+  [CIDR]  CIDR range to scan (e.g. 192.0.2.0/24). If omitted, automatically detects primary interface CIDR
 
 Options:
       --probe                      Enable active ARP probes (permission required, e.g. sudo)
@@ -149,10 +149,10 @@ Options:
 Uniform 6-column machine-readable format:
 ```csv
 ip,port,banner,mac,vendor,timestamp
-192.168.1.1,80,,78:67:0e:ba:7e:74,TP-Link Technologies Co.,,
-192.168.1.1,443,,78:67:0e:ba:7e:74,TP-Link Technologies Co.,,
-192.168.1.159,80,,64:4e:d7:3b:72:5a,HP Inc.,
-192.168.1.160,,,04:ea:56:9d:4f:cc,ASUSTek COMPUTER INC.,
+192.0.2.1,80,,52:54:00:12:34:56,TP-Link Technologies Co.,,
+192.0.2.1,443,,52:54:00:12:34:56,TP-Link Technologies Co.,,
+192.0.2.159,80,,52:54:00:ab:cd:ef,HP Inc.,
+192.0.2.160,,,00:11:22:33:44:55,ASUSTek COMPUTER INC.,
 ```
 
 ### 2. Target-Compatible JSON (`<basename>.target.json`)
@@ -160,8 +160,8 @@ Streamlined JSON for modern downstream ingestion pipelines:
 ```json
 [
   {
-    "ip": "192.168.1.159",
-    "mac": "64:4e:d7:3b:72:5a",
+    "ip": "192.0.2.159",
+    "mac": "52:54:00:ab:cd:ef",
     "vendor": "HP Inc.",
     "method": "arp_passive",
     "ports": [80, 443],
@@ -175,8 +175,8 @@ Drop-in backwards-compatible format preserving historical telemetry field names:
 ```json
 [
   {
-    "IP": "192.168.1.159",
-    "MAC": "64:4e:d7:3b:72:5a",
+    "IP": "192.0.2.159",
+    "MAC": "52:54:00:ab:cd:ef",
     "Vendor": "HP Inc.",
     "ports": [80, 443],
     "banners": [],
